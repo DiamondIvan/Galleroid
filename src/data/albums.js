@@ -11,6 +11,27 @@ export const categories = {
 // The first photograph is the cover. Keep IDs stable for saved favourites.
 export const albums = [
   {
+    slug: "new-years-eve-2026",
+    title: "New Year's Eve 2026",
+    category: "Events",
+    year: 2026,
+    layout: "masonry",
+    description: "Electric Sapphire and Golden Cascade, the last night of 2026.",
+    photos: [
+      {
+        id: "new-years-eve-2026/golden-cascade",
+        src: "images/albums/New Year's Eve 2026/Golden_Cascade.jpg",
+        alt: "Golden Cascade on New Year's Eve 2026",
+      },
+      {
+        id: "new-years-eve-2026/electric-sapphire",
+        src: "images/albums/New Year's Eve 2026/Electric_Sapphire.jpg",
+        alt: "Electric Sapphire on New Year's Eve 2026",
+      },
+      
+    ],
+  },
+  {
     slug: "after-hours",
     title: "After Hours",
     category: "Street",
