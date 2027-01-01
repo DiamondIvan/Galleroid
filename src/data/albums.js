@@ -20,15 +20,14 @@ export const albums = [
     photos: [
       {
         id: "new-years-eve-2026/golden-cascade",
-        src: "images/albums/New Year's Eve 2026/Golden_Cascade.jpg",
+        src: "images/albums/New Year's Eve 2026/Golden_Cascade.png",
         alt: "Golden Cascade on New Year's Eve 2026",
       },
       {
         id: "new-years-eve-2026/electric-sapphire",
-        src: "images/albums/New Year's Eve 2026/Electric_Sapphire.jpg",
+        src: "images/albums/New Year's Eve 2026/Electric_Sapphire.png",
         alt: "Electric Sapphire on New Year's Eve 2026",
       },
-      
     ],
   },
   {

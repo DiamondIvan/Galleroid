@@ -5,12 +5,19 @@ function load() {
   try {
     const current = JSON.parse(localStorage.getItem("galleroid-prints"));
     if (Array.isArray(current))
-      return current.filter(
-        (p) =>
-          p &&
-          /^[a-z0-9_-]+\.html$/i.test(p.album) &&
-          typeof p.src === "string",
-      );
+      return current
+        .filter(
+          (p) =>
+            p &&
+            /^[a-z0-9_-]+\.html$/i.test(p.album) &&
+            typeof p.src === "string",
+        )
+        .map((saved) => {
+          // Resolve renamed files by stable ID, including older JPG favourites.
+          const album = albums.find((a) => a.slug + ".html" === saved.album);
+          const photo = album?.photos.find((p) => p.id === saved.id);
+          return photo ? { ...saved, ...photo } : saved;
+        });
     // Support favourites saved before the HTML version.
     const ids = JSON.parse(localStorage.getItem("galleroid-favorites") || "[]");
     return albums.flatMap((album) =>

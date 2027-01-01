@@ -7,6 +7,15 @@ const read = (file) => readFileSync("dist/" + file, "utf8");
 const files = readdirSync("dist").filter((file) => file.endsWith(".html"));
 const wait = () => new Promise((resolve) => setTimeout(resolve, 60));
 
+test("Local album images exist in public, not just in a previous build", () => {
+  for (const album of albums) {
+    for (const { src } of album.photos) {
+      if (!src.startsWith("https:"))
+        assert.ok(existsSync("public/" + src), src);
+    }
+  }
+});
+
 test("Every page renders with its own content and working local links", () => {
   assert.ok(
     files.length >= 11 + albums.length + Object.keys(categories).length,
@@ -68,6 +77,10 @@ test("View, advance, zoom, save, and remove a photograph", async () => {
   doc.querySelector(".photo-trigger").click();
   await wait();
   assert.ok(doc.querySelector(".lightbox").open);
+  assert.equal(
+    doc.querySelector(".instant img").getAttribute("src"),
+    album.photos[0].src,
+  );
   doc.querySelector('[aria-label="Next photograph"]').click();
   await wait();
   assert.equal(
